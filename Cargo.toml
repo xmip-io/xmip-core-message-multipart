@@ -3,7 +3,7 @@ name = "xmip-core-message-multipart"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-message-multipart"
+repository = "https://github.com/xmip-io/xmip-core-message-multipart"
 description = "Multipart shape: a body split on its boundary into named parts each with its own media type, the type parameter of multipart/related as the announced type. A xmip-core-message technology."
 publish.workspace = true
 
