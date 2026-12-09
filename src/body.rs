@@ -10,7 +10,7 @@ use message::{Part, Stop};
 /// # Errors
 /// No opening delimiter, no closing delimiter, or a part whose headers
 /// never end.
-pub fn parts(bytes: &[u8], boundary: &str) -> Result<Vec<Part>, Stop> {
+pub(crate) fn parts(bytes: &[u8], boundary: &str) -> Result<Vec<Part>, Stop> {
     let parts = mime::read(bytes, boundary).map_err(|refusal| (refusal.reason, refusal.offset))?;
     Ok(parts
         .into_iter()
