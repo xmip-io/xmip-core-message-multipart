@@ -174,10 +174,7 @@ Content-Disposition: form-data; name=\"note\"\r\n\r\nx\r\n--b1--\r\nepilogue";
         assert_eq!(sectioned.parts[0].name, None);
         assert_eq!(sectioned.parts[0].bytes, b"one");
         assert_eq!(sectioned.parts[1].name.as_deref(), Some("two"));
-        assert!(
-            message::choose(&shapes, &stream(b"plain", None))
-                .expect("held")
-                .is_none()
-        );
+        let nothing = message::choose(&shapes, &stream(b"plain", None)).expect("held");
+        assert_eq!(nothing.map(Shape::technology), None);
     }
 }
